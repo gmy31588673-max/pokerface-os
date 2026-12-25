@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PokerFace OS — your pulse is negotiating against you</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">♠ POKERFACE<span>OS</span></div>
+  <div class="tag">Salary negotiation where your body is the tell</div>
+  <div id="modeBanner" class="banner">● NO SIGNAL</div>
+</header>
+
+<main>
+  <section class="panel opponent">
+    <div class="opp-head">
+      <div id="oppFace" class="opp-face">😐</div>
+      <div>
+        <div class="opp-name">MARA VOSS · VP People</div>
+        <div id="oppMood" class="opp-mood">reading you…</div>
+      </div>
+      <div class="offer-box">
+        <div class="offer-label">CURRENT OFFER</div>
+        <div id="offer" class="offer">$118,000</div>
+        <div class="offer-sub">your ask: $150,000 · walk-away: $105,000</div>
+      </div>
+    </div>
+    <div id="dialogue" class="dialogue"></div>
+    <div id="choices" class="choices"></div>
+    <div id="roundInfo" class="round-info"></div>
+  </section>
+
+  <section class="panel hud">
+    <div class="composure-wrap">
+      <div class="hud-label">COMPOSURE</div>
+      <div class="meter"><div id="composureBar"></div></div>
+      <div id="composureNum" class="composure-num">—</div>
+    </div>
+    <canvas id="wave" width="520" height="90"></canvas>
+    <div class="vitals">
+      <div class="vital"><span class="v-label">PULSE</span><span id="vPulse" class="v-num">—</span><span class="v-unit">bpm</span></div>
+      <div class="vital"><span class="v-label">BREATHING</span><span id="vBreath" class="v-num">—</span><span class="v-unit">/min</span></div>
+      <div class="vital"><span class="v-label">HRV RMSSD</span><span id="vHrv" class="v-num">—</span><span class="v-unit">ms</span></div>
+      <div class="vital"><span class="v-label">EXPRESSION</span><span id="vExpr" class="v-num small">—</span></div>
+      <div class="vital"><span class="v-label">EDA PROXY</span><span id="vEda" class="v-num">—</span></div>
+    </div>
+    <div id="tells" class="tells"></div>
+    <div id="validation" class="validation"></div>
+    <div id="packetInfo" class="validation">SDK packets: 0</div>
+    <div id="debrief"></div>
+  </section>
+</main>
+
+<section class="controls panel">
+  <div class="mode-picker" role="radiogroup" aria-label="Signal source">
+    <button data-mode="camera" class="mode-btn">📷 Live Camera <small>Presage SDK</small></button>
+    <button data-mode="file" class="mode-btn">🎞 Recorded Video <small>Presage SDK · useFile</small></button>
+    <button data-mode="simulated" class="mode-btn selected">🧪 Simulated Demo <small>no key needed</small></button>
+  </div>
+  <button id="startBtn" class="primary">▶ Start negotiation</button>
+  <button id="stopBtn" disabled>■ Stop (Esc)</button>
+  <label class="audio-toggle">baseline
+    <select id="baselineSecs"><option value="15">15s</option><option value="30" selected>30s</option></select>
+  </label>
+  <button id="insightBtn">✦ Ask SmartSpectra insight</button>
+  <label class="audio-toggle"><input type="checkbox" id="audioToggle"> tension audio</label>
+  <div id="errorBanner" class="banner hidden" style="margin:0;width:100%"></div>
+  <div id="statusLine" class="status-line">Pick a signal source, then start. Camera/file modes need a free Presage API key on the server.</div>
+</section>
+
+<div id="consentModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+  <div class="modal-card">
+    <h2 id="consentTitle">Before the camera opens</h2>
+    <p>PokerFace OS uses the <strong>Presage SmartSpectra SDK</strong> to measure pulse, breathing rate, HRV and facial expression from camera frames, in real time, <strong>on this machine</strong>.</p>
+    <ul>
+      <li>Frames are processed by the SDK locally and are <strong>never stored, recorded, or uploaded by this app</strong>.</li>
+      <li>Only derived numbers (bpm, breaths/min, HRV, expression label) reach this page. Nothing is saved to disk; closing the tab ends everything.</li>
+      <li>SDK telemetry is <strong>disabled</strong> (<code>enableTelemetry: false</code>). The SDK does contact Presage servers to authenticate the API key.</li>
+      <li>This is a game, not a medical device. No diagnosis, no health claims.</li>
+      <li>Stop anytime with the ■ Stop button — the camera session ends immediately.</li>
+    </ul>
+    <div class="modal-actions">
+      <button id="consentCancel">Not now</button>
+      <button id="consentAccept" class="primary">I understand — open camera</button>
+    </div>
+  </div>
+</div>
+
+<div id="calibration" class="modal hidden">
+  <div class="modal-card center">
+    <h2>Pre-meeting calibration</h2>
+    <p>Mara is connecting. Breathe normally — we're learning your resting baseline so spikes mean something.</p>
+    <div id="calCount" class="cal-count">15</div>
+    <div class="meter"><div id="calBar"></div></div>
+    <p id="calReadout" class="cal-readout">waiting for signal…</p>
+    <button id="calSkip">Skip calibration</button>
+  </div>
+</div>
+
+<footer>Built with the Presage SmartSpectra SDK · signals processed on-device · no frames stored · AI-assisted development, disclosed in README</footer>
+<script src="app.js"></script>
+</body>
+</html>

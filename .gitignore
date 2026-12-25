@@ -1,0 +1,8 @@
+node_modules/
+.env
+*.mp4
+.env.*
+!.env.example
+sample-face.mp4
+*.mov
+*.webm

@@ -1,0 +1,12 @@
+{
+  "name": "PokerFace OS",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "forwardPorts": [4173],
+  "portsAttributes": {
+    "4173": { "label": "PokerFace OS", "onAutoForward": "openBrowser" }
+  },
+  "postCreateCommand": "npm install && npm test",
+  "customizations": {
+    "vscode": { "extensions": ["dbaeumer.vscode-eslint"] }
+  }
+}
