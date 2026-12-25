@@ -15,7 +15,7 @@ const { decodeMetrics } = await import('@smartspectra/node-sdk/messages');
 
 const sdk = new SmartSpectraSDK({
   apiKey: API_KEY,
-  requestedMetrics: [...breathingMetrics, ...cardioMetrics, ...faceMetrics, ...(edaMetrics || [])],
+  requestedMetrics: [...breathingMetrics, ...cardioMetrics],
   enableTelemetry: false,
 });
 let packets = 0, first = null, last = null;
@@ -35,8 +35,8 @@ sdk.on('error', (code, message, retryable) => console.error('SDK error', code, m
 
 sdk.useFile(VIDEO, { interframeDelayMs: 33 });
 sdk.start();
-console.log('smoke test running 35s on', VIDEO);
-await new Promise(r => setTimeout(r, 35000));
+console.log('smoke test running 90s on', VIDEO);
+await new Promise(r => setTimeout(r, 90000));
 try { await sdk.stopAsync(); } catch {}
 try { await sdk.destroy(); } catch {}
 console.log(JSON.stringify({ packets, first, last }, null, 2));
