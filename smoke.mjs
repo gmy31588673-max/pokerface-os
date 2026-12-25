@@ -22,7 +22,9 @@ let packets = 0, first = null, last = null;
 sdk.on('metrics', (buf) => {
   packets++;
   try {
-    const m = extractMetrics(decodeMetrics(buf));
+    const decoded = decodeMetrics(buf);
+    if (packets <= 3 || packets % 30 === 0) console.log('raw keys', Object.keys(decoded || {}), JSON.stringify(decoded).slice(0, 800));
+    const m = extractMetrics(decoded);
     if (!first && (m.pulse || m.breathing)) first = m;
     last = m;
     if (packets % 30 === 0) console.log(`packets=${packets} pulse=${m.pulse} breathing=${m.breathing} expr=${m.expression}`);
