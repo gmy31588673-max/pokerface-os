@@ -4,7 +4,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { extractMetrics } from './metrics.mjs';
+import { extractMetrics, createMetricsLatch } from './metrics.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 4173);
@@ -92,7 +92,7 @@ async function startSdk(mode) {
   try {
     sdk = new SmartSpectraSDK({
       apiKey: API_KEY,
-      requestedMetrics: [...breathingMetrics, ...cardioMetrics, ...faceMetrics, ...(edaMetrics || [])],
+      requestedMetrics: [...breathingMetrics, ...cardioMetrics],
       enableTelemetry: false,
     });
   } catch (e) {
@@ -100,10 +100,11 @@ async function startSdk(mode) {
     return;
   }
   session = { mode, sdk };
+  const latch = createMetricsLatch();
   sdk.on('metrics', (buf) => {
     let decoded;
     try { decoded = decode(buf); } catch { return; }
-    broadcast('metrics', { source: mode === 'camera' ? 'presage-camera' : 'presage-file', ...extractMetrics(decoded), ts: Date.now() });
+    broadcast('metrics', { source: mode === 'camera' ? 'presage-camera' : 'presage-file', ...latch(decoded), ts: Date.now() });
   });
   sdk.on('validationStatus', (code, _ts, hint) => broadcast('validation', { code, hint: hint || '' }));
   // requestInsight() exists in SDK 3.5.0 (js/index.d.ts); response arrives
@@ -116,7 +117,7 @@ async function startSdk(mode) {
   });
   sdk.on('processingStatus', (s) => broadcast('processing', { status: s }));
   sdk.on('error', (code, message, retryable) => {
-    status('error', `SmartSpectra error ${code}: ${message}${retryable ? ' (retryable)' : ''}`, mode);
+    if (!retryable) status('error', `SmartSpectra error ${code}: ${message}`, mode); else console.error('retryable sdk error', code, message);
   });
   try {
     if (mode === 'camera') sdk.useCamera(CameraSelection.default, { width: 1280, height: 720 });

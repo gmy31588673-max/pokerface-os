@@ -66,3 +66,14 @@ export function extractMetrics(m) {
   } catch { /* return whatever we have */ }
   return out;
 }
+
+export function createMetricsLatch() {
+  const held = { pulse:null,pulseConfidence:null,pulseStable:null,breathing:null,breathingConfidence:null,breathingStable:null,hrvRmssd:null,hrvSdnn:null,hrvConfidence:null,expression:null,expressionConfidence:null,trace:null,eda:null,edaStable:null };
+  return function latch(m) {
+    const cur = extractMetrics(m);
+    for (const k of Object.keys(held)) if (cur[k] != null) held[k] = cur[k];
+    const upper = m?.breathing?.upperTrace;
+    if (Array.isArray(upper) && upper.length) held.trace = upper[upper.length-1]?.value ?? held.trace;
+    return { ...held };
+  };
+}
