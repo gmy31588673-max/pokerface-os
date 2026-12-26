@@ -23,7 +23,7 @@ Most biofeedback apps ask you to calm down in a quiet room. **PokerFace OS** tur
 ## Demo
 
 <!-- TODO: Replace with your 60-90s demo video URL (YouTube / Loom / direct MP4) before setting published: true -->
-🎥 **Live SDK Demo Video:** [TODO: Paste Demo Video Link Here]
+🎥 **Live SDK Demo Video:** https://github.com/gmy31588673-max/pokerface-os/releases/download/v1.0/demo.mp4
 
 <!-- TODO: Optional — add 1-2 screenshots of the negotiation HUD + Biometric Debrief chart -->
 
